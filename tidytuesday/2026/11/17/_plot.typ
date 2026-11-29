@@ -52,6 +52,7 @@
 #let deaths = adults.filter(r => r.died == 1).len()
 #let top-cause = count(adults.filter(r => r.cause not in ("NA", "", "All other causes")), "cause", sort: true).first()
 #let pct(share) = calc.round(share * 100)
+#let comma = format-number()
 
 #assert(adults.len() == 52677, message: "the count of adults with a total cholesterol changed")
 #assert(deaths == 7643, message: "the count of deaths changed")
@@ -178,10 +179,10 @@
     title: "Don't Fall Into the Age Trap",
     subtitle: [
       Age confounds the raw link: the #text(fill: oldest)[oldest adults] carry less cholesterol than those in #text(fill: midlife)[midlife] and die the most, so low cholesterol looks deadly in old age.
-      Heart disease caused 1,969 of the 7,643 deaths, and in statin trials 39 mg/dL less LDL cut coronary deaths by a fifth.
+      Heart disease caused #comma(top-cause.n) of the #comma(deaths) deaths, and in statin trials 39 mg/dL less LDL cut coronary deaths by a fifth.
     ],
     caption: [
-      Mean and 95% interval for each age band of 52,677 adults, unweighted: 18 to 19, then five-year bands up to 80 and over, where NHANES top-codes ages. \
+      Mean and 95% interval for each age band of #comma(adults.len()) adults, unweighted: 18 to 19, then five-year bands up to 80 and over, where NHANES top-codes ages. \
       Trial figure: Cholesterol Treatment Trialists' Collaboration, Lancet 2010 (1 mmol/L of LDL is about 39 mg/dL). \
       Source: NHANES 1999 to 2018 linked to deaths up to 2019 (TidyTuesday 2026-11-17). Author: #link("https://mickael.canouil.fr")[Mickaël CANOUIL].
     ],
