@@ -24,8 +24,8 @@
 #let source(p) = if p.location_id in derrick-ids and p.location_id in single-use { only-tag } else { other-tag }
 
 // Great-circle distance in km from the Munich point of locations.csv.
+#let (la1, lo1) = (float(munich.latitude) * 1deg, float(munich.longitude) * 1deg)
 #let km(p) = {
-  let (la1, lo1) = (float(munich.latitude) * 1deg, float(munich.longitude) * 1deg)
   let (la2, lo2) = (float(p.latitude) * 1deg, float(p.longitude) * 1deg)
   let a = calc.pow(calc.sin((la2 - la1) / 2), 2) + calc.cos(la1) * calc.cos(la2) * calc.pow(calc.sin((lo2 - lo1) / 2), 2)
   2 * 6371 * calc.asin(calc.sqrt(a)) / 1rad
@@ -44,8 +44,10 @@
 #let band-width = 5
 #let last-band = 100
 #let banded = derrick-places.map(p => p + (band: calc.min(calc.floor(p.km / band-width) * band-width, last-band) + band-width / 2))
-#let median-km = derrick-places.map(p => p.km).sorted().at(calc.div-euclid(derrick-places.len(), 2))
+#let median-km = median(derrick-places.map(p => p.km)).y
 #let far = derrick-places.filter(p => p.km > last-band)
+#let farthest = calc.round(calc.max(..far.map(p => p.km)))
+#let only-count = derrick-places.filter(p => p.source == only-tag).len()
 
 // The next title by places found in no other title.
 #let single-by-title = count(links.filter(l => l.location_id in single-use), "production_id").sorted(key: r => -r.n)
@@ -53,7 +55,7 @@
 #assert(runner-up != none, message: "the runner-up title is missing from productions.csv")
 
 #assert(derrick-places.len() == 173, message: "Derrick's place count changed")
-#assert(derrick-places.filter(p => p.source == only-tag).len() == 164, message: "Derrick's places found in no other title changed")
+#assert(only-count == 164, message: "Derrick's places found in no other title changed")
 #assert(germany.filter(r => r.source == only-tag).len() == 163, message: "Derrick's German places found in no other title changed")
 #assert((germany.len(), germany-rest) == (409, 246), message: "Germany's place counts changed")
 #assert(top.position(c => c == "Germany") == 4, message: "Germany is no longer 5th")
@@ -141,12 +143,12 @@
   labels: labels(
     title: "Don't Read the Map, Read the Editors",
     subtitle: [
-      Wikidata lists #derrick-places.len() filming places for the TV series _Derrick_ (#derrick.year to #derrick.end_year), and #text(fill: gold, weight: "bold")[#derrick-places.filter(p => p.source == only-tag).len() are found in no other title].
+      Wikidata lists #derrick-places.len() filming places for the TV series _Derrick_ (#derrick.year to #derrick.end_year), and #text(fill: gold, weight: "bold")[#only-count are found in no other title].
       The next title, #emph(runner-up.title), has #single-by-title.at(1).n.
       Grey bars show places that other titles filmed too.
     ],
     caption: [
-      Places are Wikidata filming locations (P915). Distance is measured from the Munich point in the data; the last band holds every place beyond #last-band km, up to #calc.round(calc.max(..far.map(p => p.km))) km. \
+      Places are Wikidata filming locations (P915). Distance is measured from the Munich point in the data; the last band holds every place beyond #last-band km, up to #farthest km. \
       Source: Movie Scene Map (TidyTuesday 2026-11-24). Author: #link("https://mickael.canouil.fr")[Mickaël CANOUIL].
     ],
   ),
