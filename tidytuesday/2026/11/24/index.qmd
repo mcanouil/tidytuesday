@@ -1,0 +1,55 @@
+---
+engine: markdown
+title: "Don't Read the Map, Read the Editors"
+description: "A bar chart of the 10 countries with the most filming places on Wikidata, next to a histogram of the 173 places of the TV series Derrick by distance from Munich, showing that one series lifts Germany from 7th to 5th."
+date: "2026-11-24"
+order: 20261124
+image: images/featured-light.png
+image-alt: "A figure in two panels under the title Don't Read the Map, Read the Editors. The subtitle says that Wikidata lists 173 filming places for the TV series Derrick (1974 to 1998), that 164 of them are found in no other title, written in gold, and that the next title, Doctor Who, has 31. The left panel, titled Without Derrick, Germany falls from 5th to 7th, is a horizontal bar chart of the number of filming places in the 10 countries with the most, on an axis from 0 to 1,200. From the top: France, United States, United Kingdom, Spain, Germany, Czech Republic, Italy, Finland, Sweden and Canada. All bars are grey except the end of the Germany bar, which is gold, and a label reads 409 places, 246 without Derrick. Without the gold part, Germany is shorter than the Czech Republic and Italy. The right panel, titled Most of its places sit around Munich, is a histogram of the 173 Derrick places by distance from Munich in 5 km bands, from Munich to 100 km, with a last bar for every place beyond 100 km. The bars are gold, with a thin grey base for the few places that other titles filmed too. The first band holds more than 70 places, and the bars fall quickly after 15 km. A dashed line at 8.4 km is labelled Half lie within 8.4 km, and the last bar, about 14 places high, is labelled 14 beyond 100 km."
+categories: [2026]
+---
+
+```{typst}
+//| include: false
+//| file: _plot.typ
+//| output-filename: featured.png
+//| format: png
+//| dpi: 300
+//| width: 18cm
+//| height: 9.45cm
+```
+
+```{typst}
+//| label: fig-2026-11-24
+//| echo: true
+//| code-fold: true
+//| code-summary: "See the code that generated this plot."
+//| file: _plot.typ
+//| output-filename: plot.svg
+//| width: 18cm
+//| height: 9.45cm
+//| fig-alt: "{{< meta image-alt >}}"
+//| fig-cap: "Don't Read the Map, Read the Editors"
+```
+
+Data: [TidyTuesday 2026-11-24](https://github.com/rfordatascience/tidytuesday/tree/main/data/2026/2026-11-24).
+
+This week's data comes from Movie Scene Map, which keeps the filming location statements of Wikidata for films and TV series.
+Each statement says that a title was filmed at a place, and the places carry a country and coordinates.
+
+A country's count of filming places looks like a measure of how much gets filmed there.
+It also measures how busy the Wikidata editors were.
+The Munich crime series Derrick, which ran from 1974 to 1998, has 173 filming places on Wikidata, and 164 of them are found in no other title.
+The next title, Doctor Who, has 31.
+Germany has 409 filming places, and 163 of them come from Derrick alone.
+Without them Germany has 246 and drops from 5th to 7th, behind the Czech Republic and Italy.
+
+The left panel ranks the 10 countries with the most filming places, with Derrick's own places in gold.
+The right panel puts each of the 173 Derrick places in a 5 km band by its distance from Munich.
+Half of them lie within 8.4 km of the Munich point, and 92 lie within 10 km.
+They read like a list of the districts, streets and landmarks of one city.
+
+Some cautions.
+Wikidata records that a title was filmed at a place, not which scene was shot there.
+I measured distance in a straight line from the Munich point in the data, and the last band holds the 14 places beyond 100 km, the farthest at 503 km.
+A place counts for Derrick alone when no other title in the data lists it.
