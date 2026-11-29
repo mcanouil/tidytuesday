@@ -1,0 +1,60 @@
+---
+engine: markdown
+title: "Don't Fall Into the Age Trap"
+description: "Two linked panels over 14 age bands of 52,677 US adults, one with the mean total cholesterol and one with the share who died by 2019, and the same two shaded bands for midlife and for 75 and over."
+date: "2026-11-17"
+order: 20261117
+image: images/featured-light.png
+image-alt: "Two panels side by side under the title Don't Fall Into the Age Trap, with the same horizontal axis: the age at the exam in years, from about 17 to 86, with 14 points, one for each five-year age band and the last for 80 and over. Each point is a mean with a short vertical bar for its 95% interval. A green shaded band covers ages 45 to 59 and a red shaded band covers 75 and over, in both panels. The left panel, titled Cholesterol peaks at 50 to 59, then falls, gives the mean total cholesterol in mg/dL on a vertical axis from 160 to 215. The points rise from 166 at 18 to 19, reach 206 at 50 to 54 and 55 to 59 inside the green band labelled Peak in midlife, then fall to 191 at 80 and over inside the red band labelled 75 and over. The right panel, titled The share who died climbs with every band, gives the share who died by the end of 2019 on a vertical axis from 0% to 100%. The points stay near 1% below 30, reach 6% to 12% inside the green band, and 50% to 68% inside the red band. The subtitle says that age confounds the raw link between cholesterol and death, that heart disease caused 1,969 of the 7,643 deaths, and that in statin trials 39 mg/dL less LDL cut coronary deaths by a fifth."
+categories: [2026]
+---
+
+```{typst}
+//| include: false
+//| file: _plot.typ
+//| output-filename: featured.png
+//| format: png
+//| dpi: 300
+//| width: 18cm
+//| height: 9.45cm
+```
+
+```{typst}
+//| label: fig-2026-11-17
+//| echo: true
+//| code-fold: true
+//| code-summary: "See the code that generated this plot."
+//| file: _plot.typ
+//| output-filename: plot.svg
+//| width: 18cm
+//| height: 9.45cm
+//| fig-alt: "{{< meta image-alt >}}"
+//| fig-cap: "Don't Fall Into the Age Trap"
+```
+
+Data: [TidyTuesday 2026-11-17](https://github.com/rfordatascience/tidytuesday/tree/main/data/2026/2026-11-17).
+
+The data links 52,677 US adults from the National Health and Nutrition Examination Survey (NHANES), 1999 to 2018, to the national death records up to the end of 2019.
+By then, 7,643 of them had died.
+
+Cholesterol and death both follow age, but not in the same way.
+Mean total cholesterol climbs from 166 mg/dL at 18 to 19 to 206 mg/dL at 50 to 59, then falls to 191 mg/dL at 80 and over.
+The share who died stays near 1% below 30, then climbs with every band, to 68% at 80 and over.
+So any raw comparison across ages ties cholesterol to death through age.
+
+Both panels share the age axis and the two shaded bands.
+In the green band, cholesterol is at its peak and 6% to 12% died.
+In the red band, cholesterol is lower and 50% to 68% died.
+
+After 60, the trap points at low cholesterol.
+Adults of 60 and over below 160 mg/dL died more often than those at 240 mg/dL and over, 39% against 37%, but they were also older on average, 72 against 70.
+Within each five-year band after 60, the low group died more often only at 60 to 64.
+
+Cholesterol still matters for the heart.
+Heart disease is the most common named cause here, with 1,969 of the 7,643 deaths.
+In the trials pooled by the [Cholesterol Treatment Trialists' Collaboration (Lancet, 2010)](https://doi.org/10.1016/S0140-6736(10)61350-5), each 1 mmol/L (about 39 mg/dL) less LDL cut deaths from coronary heart disease by a fifth, with no rise in deaths from cancer.
+
+Some cautions.
+The shares are raw and unweighted: they ignore the survey design, and recent cycles had less time to die, so they mix age with follow-up time.
+NHANES top-codes ages at 85 up to 2006 and at 80 from 2007, so I merged everyone of 80 and over into one band.
+I kept only the columns that the figure uses from the TidyTuesday file.
