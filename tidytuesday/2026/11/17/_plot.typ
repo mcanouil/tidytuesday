@@ -81,6 +81,12 @@
   message: "the mean ages of 72 and 70 after 60 changed",
 )
 #assert(low-beats-high == (62.5,), message: "low cholesterol no longer dies more often in 60 to 64 only")
+#assert(
+  (27.5, 32.5, 37.5, 42.5, 47.5, 52.5, 57.5, 62.5, 67.5, 72.5, 77.5, 82.5)
+    .windows(2)
+    .all(((a, b)) => at-band(a).died <= at-band(b).died),
+  message: "the death share no longer climbs with every band after 30",
+)
 #assert(calc.round(at-band(19).chol) == 166, message: "the mean at 18 to 19 is no longer 166 mg/dL")
 #assert(
   (19, 22.5, 27.5).all(b => pct(at-band(b).died) == 1),
@@ -102,7 +108,7 @@
 
 // Public Sans is the typeface of US government websites, and NHANES is a US
 // government survey.
-#let sans = "Public Sans"
+#let body-font = "Public Sans"
 
 // The two shaded age bands are the link between the panels.
 #let tint = if dark { 0.22 } else { 0.12 }
@@ -111,13 +117,13 @@
   annotate("rect", xmin: 75, xmax: 86, ymin: 0, ymax: top, fill: oldest, alpha: tint),
 )
 #let note(x, y, body, colour, anchor: "center") = annotate(
-  "text", x: x, y: y, label: body, colour: colour, size: 7pt, font: sans, anchor: anchor,
+  "text", x: x, y: y, label: body, colour: colour, size: 7pt, font: body-font, anchor: anchor,
 )
 #let age-scale = scale-continuous(limits: (17, 86), breaks: (20, 30, 40, 50, 60, 70, 80), expand: (0%, 0%))
 #let panel-theme = theme-minimal(
-  plot-title: element-text(font: sans, size: 9pt, weight: "bold", colour: ink),
-  axis-title: element-text(font: sans, size: 7pt, colour: ink),
-  axis-text: element-text(font: sans, size: 6.5pt, colour: muted),
+  plot-title: element-text(font: body-font, size: 9pt, weight: "bold", colour: ink),
+  axis-title: element-text(font: body-font, size: 7pt, colour: ink),
+  axis-text: element-text(font: body-font, size: 6.5pt, colour: muted),
   panel-grid-minor: element-blank(),
   panel-grid-major-x: element-blank(),
 )
@@ -160,7 +166,7 @@
       y: scale-continuous(limits: (0, 1), breaks: (0, 0.25, 0.5, 0.75, 1), labels: format-percent(), expand: (0%, 0%)),
     ),
     labels: labels(
-      title: "The share who died climbs with every band",
+      title: "After 30, the share who died climbs with every band",
       x: "Age at the exam (years)",
       y: "Died by the end of 2019",
     ),
@@ -175,14 +181,14 @@
       Heart disease caused 1,969 of the 7,643 deaths, and in statin trials 39 mg/dL less LDL cut coronary deaths by a fifth.
     ],
     caption: [
-      Mean and 95% interval for each five-year age band of 52,677 adults, unweighted. NHANES top-codes ages, so the last band is 80 and over. \
+      Mean and 95% interval for each age band of 52,677 adults, unweighted: 18 to 19, then five-year bands up to 80 and over, where NHANES top-codes ages. \
       Trial figure: Cholesterol Treatment Trialists' Collaboration, Lancet 2010 (1 mmol/L of LDL is about 39 mg/dL). \
       Source: NHANES 1999 to 2018 linked to deaths up to 2019 (TidyTuesday 2026-11-17). Author: #link("https://mickael.canouil.fr")[Mickaël CANOUIL].
     ],
   ),
   theme: theme-minimal(
-    plot-title: element-text(font: sans, size: 16pt, weight: "bold", colour: ink),
-    plot-subtitle: element-text(font: sans, size: 7.5pt, colour: ink),
-    plot-caption: element-text(font: sans, size: 5.5pt, colour: muted),
+    plot-title: element-text(font: body-font, size: 16pt, weight: "bold", colour: ink),
+    plot-subtitle: element-text(font: body-font, size: 7.5pt, colour: ink),
+    plot-caption: element-text(font: body-font, size: 5.5pt, colour: muted),
   ),
 )
