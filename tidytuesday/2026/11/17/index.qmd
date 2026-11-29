@@ -57,4 +57,4 @@ In the trials pooled by the [Cholesterol Treatment Trialists' Collaboration (Lan
 Some cautions.
 The shares are raw and unweighted: they ignore the survey design, and recent cycles had less time to die, so they mix age with follow-up time.
 NHANES top-codes ages at 85 up to 2006 and at 80 from 2007, so I merged everyone of 80 and over into one band.
-I kept only the columns that the figure uses from the TidyTuesday file.
+I kept only the four columns that the figure uses from the TidyTuesday file.
