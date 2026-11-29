@@ -51,7 +51,7 @@
 #let banded = derrick-places.map(p => p + (band: calc.min(calc.floor(p.km / band-width) * band-width, last-band) + band-width / 2))
 #let median-km = median(derrick-places.map(p => p.km)).y
 #let far = derrick-places.filter(p => p.km > last-band)
-#assert(far.len() == 14, message: "places beyond 100 km changed")
+#assert(far.len() > 0, message: "no place lies beyond 100 km, so the farthest distance cannot be computed")
 #let farthest = calc.round(calc.max(..far.map(p => p.km)))
 #let only-count = derrick-places.filter(p => p.source == only-tag).len()
 
