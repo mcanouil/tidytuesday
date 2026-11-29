@@ -50,13 +50,13 @@
   share-died(low.filter(r => r.band == b)) > share-died(high.filter(r => r.band == b))
 })
 #let deaths = adults.filter(r => r.died == 1).len()
-#let causes = count(adults.filter(r => r.cause not in ("NA", "", "All other causes")), "cause", sort: true)
-#let heart = adults.filter(r => r.cause == "Heart disease").len()
+#let top-cause = count(adults.filter(r => r.cause not in ("NA", "", "All other causes")), "cause", sort: true).first()
+#let pct(share) = calc.round(share * 100)
 
 #assert(adults.len() == 52677, message: "the count of adults with a total cholesterol changed")
 #assert(deaths == 7643, message: "the count of deaths changed")
-#assert(heart == 1969, message: "the count of heart disease deaths changed")
-#assert(causes.first().cause == "Heart disease", message: "heart disease is no longer the most common named cause")
+#assert(top-cause.cause == "Heart disease", message: "heart disease is no longer the most common named cause")
+#assert(top-cause.n == 1969, message: "the count of heart disease deaths changed")
 #assert(by-band.len() == 14, message: "the count of age bands changed")
 #assert(
   calc.max(..adults.map(r => r.age)) == 85 and adults.any(r => r.age == 80),
@@ -69,11 +69,11 @@
 #assert(by-band.values().all(r => r.chol <= at-band(57.5).chol), message: "the peak is no longer at 55 to 59")
 #assert(calc.round(at-band(82.5).chol) == 191, message: "the mean at 80 and over is no longer 191 mg/dL")
 #assert(
-  calc.round(at-band(47.5).died * 100) == 6 and calc.round(at-band(57.5).died * 100) == 12,
+  pct(at-band(47.5).died) == 6 and pct(at-band(57.5).died) == 12,
   message: "the 6% to 12% death share at 45 to 59 changed",
 )
 #assert(
-  calc.round(share-died(low) * 100) == 39 and calc.round(share-died(high) * 100) == 37,
+  pct(share-died(low)) == 39 and pct(share-died(high)) == 37,
   message: "the 39% against 37% death share after 60 changed",
 )
 #assert(
@@ -83,11 +83,11 @@
 #assert(low-beats-high == (62.5,), message: "low cholesterol no longer dies more often in 60 to 64 only")
 #assert(calc.round(at-band(19).chol) == 166, message: "the mean at 18 to 19 is no longer 166 mg/dL")
 #assert(
-  (19, 22.5, 27.5).all(b => calc.round(at-band(b).died * 100) == 1),
+  (19, 22.5, 27.5).all(b => pct(at-band(b).died) == 1),
   message: "the death share under 30 is no longer about 1%",
 )
 #assert(
-  calc.round(at-band(77.5).died * 100) == 50 and calc.round(at-band(82.5).died * 100) == 68,
+  pct(at-band(77.5).died) == 50 and pct(at-band(82.5).died) == 68,
   message: "the 50% to 68% death share at 75 and over changed",
 )
 
@@ -105,9 +105,10 @@
 #let sans = "Public Sans"
 
 // The two shaded age bands are the link between the panels.
+#let tint = if dark { 0.22 } else { 0.12 }
 #let bands(top) = (
-  annotate("rect", xmin: 45, xmax: 60, ymin: 0, ymax: top, fill: midlife, alpha: if dark { 0.22 } else { 0.12 }),
-  annotate("rect", xmin: 75, xmax: 86, ymin: 0, ymax: top, fill: oldest, alpha: if dark { 0.22 } else { 0.12 }),
+  annotate("rect", xmin: 45, xmax: 60, ymin: 0, ymax: top, fill: midlife, alpha: tint),
+  annotate("rect", xmin: 75, xmax: 86, ymin: 0, ymax: top, fill: oldest, alpha: tint),
 )
 #let note(x, y, body, colour, anchor: "center") = annotate(
   "text", x: x, y: y, label: body, colour: colour, size: 7pt, font: sans, anchor: anchor,
