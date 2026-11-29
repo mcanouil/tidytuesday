@@ -32,7 +32,7 @@
 }
 
 // Panel A: places per country, Derrick's own places split out.
-#let tagged = places.filter(p => p.country != "NA").map(p => (country: p.country, source: source(p)))
+#let tagged = places.filter(p => p.country not in ("", "NA")).map(p => (country: p.country, source: source(p)))
 #let ranked(rows) = count(rows, "country").sorted(key: r => (-r.n, r.country)).map(r => r.country)
 #let top = ranked(tagged).slice(0, 10)
 #let without-derrick = ranked(tagged.filter(r => r.source == other-tag))
@@ -67,10 +67,10 @@
 #assert(single-by-title.at(0).production_id == derrick.production_id, message: "Derrick no longer leads")
 #assert((runner-up.title, single-by-title.at(1).n) == ("Doctor Who", 31), message: "the runner-up changed")
 #assert(without-derrick.slice(4, 7) == ("Czech Republic", "Italy", "Germany"), message: "the countries that pass Germany without Derrick changed")
-#assert(banded.filter(p => p.band < band-width).len() > 70, message: "the first 5 km band no longer holds more than 70 places")
+#assert(banded.filter(p => p.band < band-width).len() == 73, message: "the first 5 km band no longer holds 73 places")
 #assert(calc.round(median-km, digits: 1) == 8.4, message: "the median distance changed")
 #assert(derrick-places.filter(p => p.km <= 10).len() == 92, message: "places within 10 km changed")
-#assert((far.len(), calc.round(calc.max(..far.map(p => p.km)))) == (14, 503), message: "places beyond 100 km changed")
+#assert((far.len(), farthest) == (14, 503), message: "places beyond 100 km changed")
 
 // Fonts: Oswald, condensed like 1970s television credits, for the titles; IBM Plex Sans for the rest.
 #let display = "Oswald"
@@ -78,7 +78,7 @@
 
 // Palette, contrast (WCAG) on #fbfaf7 (light) and #0d1626 (dark):
 // gold #9a6a12 4.53:1, grey #8a8f99 3.11:1 (light); gold #e0b35a 9.28:1, grey #6b7280 3.75:1 (dark).
-// The dataviz validate_palette.js script was not available, so this is a WCAG ratio check.
+// Checked as WCAG contrast ratios, not with validate_palette.js.
 #let ink = theme-minimal().at("ink", default: black)
 #let dark = ink.oklab().components().first() > 50%
 #let gold = if dark { rgb("#e0b35a") } else { rgb("#9a6a12") }
@@ -133,7 +133,7 @@
       y: scale-continuous(limits: (0, 80), expand: (0%, 0%)),
       fill: fill-scale,
     ),
-    labels: labels(title: [Most of its places sit around Munich], x: "Places in each 5 km band of distance from Munich", y: none),
+    labels: labels(title: [Most of its places sit around Munich], x: "Distance from Munich, 5 km bands", y: "Filming places"),
     guides: guides(default: none),
     theme: panel-theme + theme(panel-grid-major-x: element-blank()),
   ),
