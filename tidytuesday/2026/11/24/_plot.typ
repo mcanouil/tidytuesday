@@ -18,9 +18,14 @@
 
 // A place found in no other title has `n_productions` equal to 1.
 #let derrick-ids = links.filter(l => l.production_id == derrick.production_id).map(l => (l.location_id, true)).to-dict()
+#let link-counts = links.fold((:), (acc, l) => { acc.insert(l.location_id, acc.at(l.location_id, default: 0) + 1); acc })
+#assert(
+  places.filter(p => p.n_productions == "1").all(p => link-counts.at(p.location_id, default: 0) == 1),
+  message: "a place marked as used once appears under more than one title",
+)
 #let single-use = places.filter(p => p.n_productions == "1").map(p => (p.location_id, true)).to-dict()
 #let only-tag = "Found in no other title"
-#let other-tag = "Filmed by other titles too"
+#let other-tag = "Every other place"
 #let source(p) = if p.location_id in derrick-ids and p.location_id in single-use { only-tag } else { other-tag }
 
 // Great-circle distance in km from the Munich point of locations.csv.
@@ -46,11 +51,13 @@
 #let banded = derrick-places.map(p => p + (band: calc.min(calc.floor(p.km / band-width) * band-width, last-band) + band-width / 2))
 #let median-km = median(derrick-places.map(p => p.km)).y
 #let far = derrick-places.filter(p => p.km > last-band)
+#assert(far.len() == 14, message: "places beyond 100 km changed")
 #let farthest = calc.round(calc.max(..far.map(p => p.km)))
 #let only-count = derrick-places.filter(p => p.source == only-tag).len()
 
 // The next title by places found in no other title.
 #let single-by-title = count(links.filter(l => l.location_id in single-use), "production_id").sorted(key: r => -r.n)
+#assert(single-by-title.len() >= 2, message: "fewer than two titles have places found in no other title")
 #let runner-up = productions.find(p => p.production_id == single-by-title.at(1).production_id)
 #assert(runner-up != none, message: "the runner-up title is missing from productions.csv")
 
@@ -109,7 +116,7 @@
       fill: fill-scale,
     ),
     coord: coord-flip(),
-    labels: labels(title: [Without _Derrick_, Germany falls from 5th to 7th], x: none, y: "Filming places"),
+    labels: labels(title: [Without Derrick, Germany falls from 5th to 7th], x: none, y: "Filming places"),
     guides: guides(default: none),
     theme: panel-theme + theme(panel-grid-major-y: element-blank()),
   ),
@@ -145,7 +152,7 @@
     subtitle: [
       Wikidata lists #derrick-places.len() filming places for the TV series _Derrick_ (#derrick.year to #derrick.end_year), and #text(fill: gold, weight: "bold")[#only-count are found in no other title].
       The next title, #emph(runner-up.title), has #single-by-title.at(1).n.
-      Grey bars show places that other titles filmed too.
+      Grey marks every other place.
     ],
     caption: [
       Places are Wikidata filming locations (P915). Distance is measured from the Munich point in the data; the last band holds every place beyond #last-band km, up to #farthest km. \
