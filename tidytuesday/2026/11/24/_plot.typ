@@ -150,7 +150,7 @@
       y: scale-continuous(limits: (0, 80), expand: (0%, 0%)),
       fill: fill-scale,
     ),
-    labels: labels(title: [Most of Its Places Sit around Munich], x: "Distance from Munich, 5 km bands", y: "Filming places"),
+    labels: labels(title: [Most of Derrick's Places Sit around Munich], x: "Distance from Munich, 5 km bands", y: "Filming places"),
     guides: guides(default: none),
     theme: panel-theme + theme(
       panel-grid-major-x: element-blank(),
