@@ -1,11 +1,11 @@
 ---
 engine: markdown
 title: "Don't Fall Into the Age Trap"
-description: "Two linked panels over 14 age bands of 52,677 US adults, one with the mean total cholesterol and one with the share who died by 2019, and the same two shaded bands for midlife and for 75 and over."
+description: "Two linked panels over 14 age bands of 52,677 US adults, split by sex, one with the mean total cholesterol and one with the share who died by 2019, and the same two shaded bands for midlife and for 75 and over."
 date: "2026-11-17"
 order: 20261117
 image: images/featured-light.png
-image-alt: "Two panels side by side under the title Don't Fall Into the Age Trap, with the same horizontal axis: the age at the exam in years, from about 17 to 86, with 14 points: one for ages 18 to 19, one for each five-year band after that, and the last for 80 and over. Each point is a mean with a short vertical bar for its 95% interval. A green shaded band covers ages 45 to 59 and a red shaded band covers 75 and over, in both panels. The left panel, titled Cholesterol Peaks at 50 to 59, Then Falls, gives the mean total cholesterol in mg/dL on a vertical axis from 160 to 215. The points rise from 166 at 18 to 19, reach 206 at 50 to 54 and 55 to 59 inside the green band labelled Peak in midlife, then fall to 191 at 80 and over inside the red band labelled 75 and over. The right panel, titled After 30, the Share Who Died Climbs with Every Band, gives the share who died by the end of 2019 on a vertical axis from 0% to 100%. The points stay near 1% below 30, reach 6% to 12% inside the green band, and 50% to 68% inside the red band. The subtitle says that age confounds the raw link between cholesterol and death, and that heart disease caused 1,969 of the 7,643 deaths, the most common named cause."
+image-alt: "Two panels side by side under the title Don't Fall Into the Age Trap, with the same horizontal axis: the age at the exam in years, from about 17 to 86, in 14 bands: 18 to 19, each five-year band after that, and 80 and over. Each band has two marks side by side, a circle for women and a triangle for men, each a mean with a short vertical bar for its 95% interval. A green shaded band covers ages 45 to 59 and a red shaded band covers 75 and over, in both panels. The left panel, titled Men's Cholesterol Peaks Earlier and Falls Further, gives the mean total cholesterol in mg/dL on a vertical axis from 160 to 225. The triangles for men peak at 205 at 45 to 49, then fall to 178 at 80 and over. The circles for women peak at 213 at 55 to 59 and stay at 204 at 80 and over. The right panel, titled Deaths Climb with Every Band, Higher for Men, gives the share who died by the end of 2019 on a vertical axis from 0% to 100%. The marks stay near the bottom below 40, reach 5% to 15% inside the green band, and 46% to 71% inside the red band, with the triangle above the circle in every band. The subtitle says that age confounds the raw link between cholesterol and death, and that heart disease caused 1,969 of the 7,643 deaths, the most common named cause."
 categories: [2026]
 ---
 
@@ -38,13 +38,14 @@ The data links 52,677 US adults from the National Health and Nutrition Examinati
 By then, 7,643 of them had died.
 
 Cholesterol and death both follow age, but not in the same way.
-Mean total cholesterol climbs from 166 mg/dL at 18 to 19 to 206 mg/dL at 50 to 59, then falls to 191 mg/dL at 80 and over.
-The share who died stays near 1% below 30, then climbs with every band, to 68% at 80 and over.
+Men's mean total cholesterol peaks at 205 mg/dL at 45 to 49, then falls to 178 mg/dL at 80 and over.
+Women's peaks later, at 213 mg/dL at 55 to 59, and is still 204 mg/dL at 80 and over.
+For both, the share who died climbs with every band after 30, and men died more often than women in every band, up to 71% against 65% at 80 and over.
 So any raw comparison across ages ties cholesterol to death through age.
 
-Both panels share the age axis and the two shaded bands.
-In the green band, cholesterol is at its peak and 6% to 12% died.
-In the red band, cholesterol is lower and 50% to 68% died.
+Both panels share the age axis and the two shaded bands, with circles for women and triangles for men.
+In the green band, cholesterol is near its peak and 5% to 15% died.
+In the red band, cholesterol is lower and 46% to 71% died.
 
 After 60, the trap points at low cholesterol.
 Adults of 60 and over below 160 mg/dL died more often than those at 240 mg/dL and over, 39% against 37%, but they were also older on average, 72 against 70.
@@ -55,4 +56,4 @@ Heart disease is the most common named cause here, with 1,969 of the 7,643 death
 Some cautions.
 The shares are raw and unweighted: they ignore the survey design, and recent cycles had less time to die, so they mix age with follow-up time.
 NHANES top-codes ages at 85 up to 2006 and at 80 from 2007, so I merged everyone of 80 and over into one band.
-I kept only the four columns that the figure uses from the TidyTuesday file.
+I kept only the five columns that the figure uses from the TidyTuesday file.
