@@ -142,7 +142,10 @@
     ),
     labels: labels(title: [Most of Its Places Sit around Munich], x: "Distance from Munich, 5 km bands", y: "Filming places"),
     guides: guides(default: none),
-    theme: panel-theme + theme(panel-grid-major-x: element-blank()),
+    theme: panel-theme + theme(
+      panel-grid-major-x: element-blank(),
+      axis-ticks-x: element-tick(colour: ink.transparentize(25%), stroke: 0.5pt, length: 0.1cm),
+    ),
   ),
   widths: (1.15, 1),
   gutter: 0.8cm,
@@ -150,8 +153,8 @@
   labels: labels(
     title: "Don't Read the Map, Read the Editors",
     subtitle: [
-      Wikidata lists #derrick-places.len() filming places for the TV series _Derrick_ (#derrick.year to #derrick.end_year), and #text(fill: gold, weight: "bold")[#only-count are found in no other title].
-      The next title, #emph(runner-up.title), has #single-by-title.at(1).n.
+      Wikidata lists #derrick-places.len() filming places for the TV series _Derrick_ (#derrick.year to #derrick.end_year), and #text(fill: gold, weight: "bold")[#only-count are found in no other title]. \
+      The next title, #emph(runner-up.title), has #single-by-title.at(1).n. \
       Grey marks every other place.
     ],
     caption: [
