@@ -39,7 +39,7 @@ Each statement says that a title was filmed at a place, and the places carry a c
 
 A country's count of filming places looks like a measure of how much gets filmed there.
 It also measures how busy the Wikidata editors were.
-The Munich crime series Derrick, which ran from 1974 to 1998, has 173 filming places on Wikidata, and 164 of them are found in no other title.
+The TV series Derrick, which ran from 1974 to 1998, has 173 filming places on Wikidata, and 164 of them are found in no other title.
 The next title, Doctor Who, has 31.
 Germany has 409 filming places, and 163 of them come from Derrick alone.
 Without them Germany has 246 and drops from 5th to 7th, behind the Czech Republic and Italy.
