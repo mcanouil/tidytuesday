@@ -128,7 +128,17 @@
       geom-bar(width: 0.9),
       annotate("vline", xintercept: median-km, colour: ink, linetype: "dashed"),
       note(x: median-km + 2, y: 50, label: [Half lie within #calc.round(median-km, digits: 1) km], anchor: "west"),
-      note(x: last-band + band-width / 2, y: far.len() + 4, label: [#far.len() beyond #last-band km], anchor: "east"),
+      geom-text(
+        data: ((band: last-band + band-width / 2, n: far.len(), label: [#far.len() beyond #last-band km]),),
+        mapping: aes(x: "band", y: "n", label: "label", nudge-x: -14, nudge-y: 16),
+        inherit-aes: false,
+        font: sans,
+        size: 6.5pt,
+        colour: ink,
+        segment: true,
+        segment-colour: ink,
+        arrow: arrow(length: 3pt),
+      ),
     ),
     scales: scales(
       x: scale-continuous(
