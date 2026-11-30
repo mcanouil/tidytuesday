@@ -127,6 +127,7 @@
   axis-text: element-text(font: body-font, size: 6.5pt, colour: muted),
   panel-grid-minor: element-blank(),
   panel-grid-major-x: element-blank(),
+  axis-ticks-x: element-tick(colour: muted, stroke: 0.5pt, length: 0.1cm),
 )
 #let mean-point = geom-pointrange(stat: stat-summary(fun: "mean-cl-normal"), colour: ink, size: 1.6pt)
 
@@ -138,15 +139,15 @@
     layers: (
       ..bands(215),
       mean-point,
-      note(52.5, 211, "Peak in midlife", midlife),
-      note(80.5, 166, [75 and \ over], oldest),
+      note(52.5, 213.5, align(center)[Peak in \ midlife], midlife, anchor: "north"),
+      note(80.5, 213.5, align(center)[75 and \ over], oldest, anchor: "north"),
     ),
     scales: scales(
       x: age-scale,
       y: scale-continuous(limits: (160, 215), breaks: (160, 170, 180, 190, 200, 210), expand: (0%, 0%)),
     ),
     labels: labels(
-      title: "Cholesterol peaks at 50 to 59, then falls",
+      title: "Cholesterol Peaks at 50 to 59, Then Falls",
       x: "Age at the exam (years)",
       y: "Mean total cholesterol (mg/dL)",
     ),
@@ -159,15 +160,15 @@
     layers: (
       ..bands(1),
       mean-point,
-      note(52.5, 0.3, "6% to 12% died", midlife),
-      note(74, 0.68, "50% to 68% died", oldest, anchor: "east"),
+      note(52.5, 0.975, align(center)[6% to 12% \ died], midlife, anchor: "north"),
+      note(80.5, 0.975, align(center)[50% to \ 68% \ died], oldest, anchor: "north"),
     ),
     scales: scales(
       x: age-scale,
       y: scale-continuous(limits: (0, 1), breaks: (0, 0.25, 0.5, 0.75, 1), labels: format-percent(), expand: (0%, 0%)),
     ),
     labels: labels(
-      title: "After 30, the share who died climbs with every band",
+      title: "After 30, the Share Who Died Climbs with Every Band",
       x: "Age at the exam (years)",
       y: "Died by the end of 2019",
     ),
