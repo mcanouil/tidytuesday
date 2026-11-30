@@ -179,11 +179,10 @@
     title: "Don't Fall Into the Age Trap",
     subtitle: [
       Age confounds the raw link: the #text(fill: oldest)[oldest adults] carry less cholesterol than those in #text(fill: midlife)[midlife] and die the most, so low cholesterol looks deadly in old age.
-      Heart disease caused #comma(top-cause.n) of the #comma(deaths) deaths, and in statin trials 39 mg/dL less LDL cut coronary deaths by a fifth.
+      Heart disease caused #comma(top-cause.n) of the #comma(deaths) deaths, the most common named cause.
     ],
     caption: [
       Mean and 95% interval for each age band of #comma(adults.len()) adults, unweighted: 18 to 19, then five-year bands up to 80 and over, where NHANES top-codes ages. \
-      Trial figure: Cholesterol Treatment Trialists' Collaboration, Lancet 2010 (1 mmol/L of LDL is about 39 mg/dL). \
       Source: NHANES 1999 to 2018 linked to deaths up to 2019 (TidyTuesday 2026-11-17). Author: #link("https://mickael.canouil.fr")[Mickaël CANOUIL].
     ],
   ),
