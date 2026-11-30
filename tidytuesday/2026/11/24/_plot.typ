@@ -163,9 +163,8 @@
   labels: labels(
     title: "Don't Read the Map, Read the Editors",
     subtitle: [
-      Wikidata lists #derrick-places.len() filming places for the TV series _Derrick_ (#derrick.year to #derrick.end_year), and #text(fill: gold, weight: "bold")[#only-count are found in no other title]. \
-      The next title, #emph(runner-up.title), has #single-by-title.at(1).n. \
-      Grey marks every other place.
+      Wikidata lists #derrick-places.len() filming places for the TV series _Derrick_ (#derrick.year to #derrick.end_year), and #text(fill: gold, weight: "bold")[#only-count are found in no other title].
+      The next title, #emph(runner-up.title), has #single-by-title.at(1).n.
     ],
     caption: [
       Places are Wikidata filming locations (P915). Distance is measured from the Munich point in the data; the last band holds every place beyond #last-band km, up to #farthest km. \
