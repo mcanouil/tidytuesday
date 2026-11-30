@@ -41,20 +41,12 @@
 #let low-beats-high = (62.5, 67.5, 72.5, 77.5, 82.5).filter(b => {
   share-died(low.filter(r => r.band == b)) > share-died(high.filter(r => r.band == b))
 })
-// Workaround for a Gribouille 0.9.0 bug: with `shape` mapped, `stat-summary`
-// merges the x values of each group into one point. The means and intervals
-// are computed here with `summarise` instead; remove this and go back to
-// `stat-summary(fun: "mean-cl-normal")` once the bug is fixed.
 #let by-sex = summarise(
   adults,
-  chol-ci: rows => mean-cl-normal(rows.map(r => r.chol)),
-  died-ci: rows => mean-cl-normal(rows.map(r => r.died)),
+  chol: rows => mean(rows.map(r => r.chol)).y,
+  died: share-died,
   by: ("band", "sex"),
-).map(r => r + (chol: r.chol-ci.y, died: r.died-ci.y))
-#let points(measure) = by-sex.map(r => {
-  let ci = r.at(measure + "-ci")
-  (band: r.band, sex: r.sex, y: ci.y, ymin: ci.ymin, ymax: ci.ymax)
-})
+)
 #let of-sex(sex) = by-sex.filter(r => r.sex == sex)
 #let peak(sex) = of-sex(sex).sorted(key: r => -r.chol).first()
 #let at(sex, b) = of-sex(sex).find(r => r.band == b)
@@ -147,17 +139,18 @@
   axis-ticks-x: element-tick(colour: muted, stroke: 0.5pt, length: 0.1cm),
 )
 #let dodge = position-dodge(width: 0.5)
+#let summary = stat-summary(fun: "mean-cl-normal")
 #let mean-point = (
-  geom-linerange(position: dodge, colour: ink),
-  geom-point(position: dodge, colour: ink, fill: ink, size: 1.8pt),
+  geom-linerange(stat: summary, position: dodge, colour: ink),
+  geom-point(stat: summary, position: dodge, colour: ink, fill: ink, size: 1.8pt),
 )
 #let sex-shape = scale-manual(values: ("circle", "triangle"), limits: ("Women", "Men"))
 
 #compose(
   defer(
     plot,
-    data: points("chol"),
-    mapping: aes(x: "band", y: "y", ymin: "ymin", ymax: "ymax", shape: "sex"),
+    data: adults,
+    mapping: aes(x: "band", y: "chol", shape: "sex"),
     layers: (
       ..bands(225),
       ..mean-point,
@@ -181,8 +174,8 @@
   ),
   defer(
     plot,
-    data: points("died"),
-    mapping: aes(x: "band", y: "y", ymin: "ymin", ymax: "ymax", shape: "sex"),
+    data: adults,
+    mapping: aes(x: "band", y: "died", shape: "sex"),
     layers: (
       ..bands(1),
       ..mean-point,
