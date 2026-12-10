@@ -47,7 +47,7 @@ Marian apparitions and stigmata are modern: 753 of 1,476 apparitions and 34 of 5
 Lourdes recognised 28 of its 56 cures between 1900 and 1919.
 
 Each ridge shows how the events of one kind spread across the years.
-Gribouille scales every ridge to its own peak, so a kind with 50 events reads as clearly as one with 1,476.
+The ridge height maps to `after-stat("_scaled")`, the density scaled within each kind, so a kind with 50 events reads as clearly as one with 1,476.
 The labels give the count in the busiest stretch against the total for that kind.
 
 Some cautions.
