@@ -73,7 +73,9 @@
 )
 
 #let comma = format-comma()
-#let row-label(k) = [#k.category \ #text(size: 6.5pt)[#comma(k.peak) of #comma(k.total) in #k.period]]
+// Gribouille places axis tick labels by anchor and ignores `element-text(align:)`
+// for them (see element-text docs), so each two-line label aligns its own lines.
+#let row-label(k) = align(right)[#k.category \ #text(size: 6.5pt)[#comma(k.peak) of #comma(k.total) in #k.period]]
 
 // validate_palette.js (dataviz): #7b6bb0 passes every check on #fbfaf7 (light)
 // and #0d1626 (dark).
