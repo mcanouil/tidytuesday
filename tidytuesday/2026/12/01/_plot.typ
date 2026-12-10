@@ -21,84 +21,54 @@
 #let padre-pio = raw.find(r => r.category == "Stigmata" and r.details.contains("Pio (1887-1968)"))
 #assert(padre-pio != none, message: "the Padre Pio stigmata row is gone")
 #assert(padre-pio.year == "20", message: "the Padre Pio year was corrected")
-#let kept = events.filter(r => r.year >= 100)
+#let first-year = 100
+#let kept = events.filter(r => r.year >= first-year)
 #assert(kept.len() == 1481, message: "the number of events dated AD 100 or later changed")
-#let dropped(category) = events.filter(r => r.category == category and r.year < 100).len()
 #assert(
-  (dropped("Marian Apparition"), dropped("Miraculous Image"), dropped("Stigmata"), dropped("Eucharistic Miracle"))
-    == (445, 41, 21, 2),
+  count(events.filter(r => r.year < first-year), "category").map(t => (t.category, t.n)).sorted()
+    == (("Eucharistic Miracle", 2), ("Marian Apparition", 445), ("Miraculous Image", 41), ("Stigmata", 21)),
   message: "the events dated before AD 100 changed",
 )
 
-#let order = (
-  "Lourdes Healing",
-  "Stigmata",
-  "Marian Apparition",
-  "Miraculous Image",
-  "Incorrupt Body",
-  "Eucharistic Miracle",
+// One row per kind, from the top ridge down: its total and its busiest stretch.
+#let kinds = (
+  (category: "Eucharistic Miracle", total: 145, from: 1200, to: 1399, peak: 53, period: [the 1200s and 1300s]),
+  (category: "Incorrupt Body", total: 91, from: 1500, to: 1599, peak: 18, period: [the 1500s]),
+  (category: "Miraculous Image", total: 126, from: 1600, to: 1699, peak: 37, period: [the 1600s]),
+  (category: "Marian Apparition", total: 1034, from: 1900, to: 1999, peak: 533, period: [the 1900s]),
+  (category: "Stigmata", total: 29, from: 1900, to: 1999, peak: 20, period: [the 1900s]),
+  (category: "Lourdes Healing", total: 56, from: 1900, to: 1919, peak: 28, period: [1900 to 1919]),
 )
 #assert(
-  kept.map(r => r.category).dedup().sorted() == order.sorted(),
-  message: "the categories changed",
+  kept.map(r => r.category).dedup().sorted() == kinds.map(k => k.category).sorted(),
+  message: "the kinds of miracle changed",
 )
-
-#let in-category(category) = kept.filter(r => r.category == category)
-#let in-years(category, from, to) = in-category(category).filter(r => r.year >= from and r.year <= to).len()
-
-#let eucharistic = in-category("Eucharistic Miracle").len()
-#let eucharistic-peak = in-years("Eucharistic Miracle", 1200, 1399)
-#let incorrupt = in-category("Incorrupt Body").len()
-#let incorrupt-peak = in-years("Incorrupt Body", 1500, 1599)
-#let image = in-category("Miraculous Image").len()
-#let image-peak = in-years("Miraculous Image", 1600, 1699)
-#let marian = in-category("Marian Apparition").len()
-#let marian-peak = in-years("Marian Apparition", 1900, 1999)
-#let stigmata = in-category("Stigmata").len()
-#let stigmata-peak = in-years("Stigmata", 1900, 1999)
-#let lourdes = in-category("Lourdes Healing").len()
-#let lourdes-peak = in-years("Lourdes Healing", 1900, 1919)
-#assert((eucharistic, eucharistic-peak) == (145, 53), message: "Eucharistic miracles changed")
-#assert((incorrupt, incorrupt-peak) == (91, 18), message: "incorrupt bodies changed")
-#assert((image, image-peak) == (126, 37), message: "miraculous images changed")
-#assert((marian, marian-peak) == (1034, 533), message: "Marian apparitions changed")
-#assert((stigmata, stigmata-peak) == (29, 20), message: "stigmata changed")
-#assert((lourdes, lourdes-peak) == (56, 28), message: "Lourdes cures changed")
-#let busiest-century(category) = {
-  let counts = range(1, 21).map(c => (c * 100, in-years(category, c * 100, c * 100 + 99)))
-  counts.sorted(key: c => -c.at(1)).first().first()
+#for k in kinds {
+  let rows = kept.filter(r => r.category == k.category)
+  let peak = rows.filter(r => r.year >= k.from and r.year <= k.to).len()
+  assert((rows.len(), peak) == (k.total, k.peak), message: k.category + " changed")
 }
+
+#let tally = count(kept.map(r => (..r, century: calc.div-euclid(r.year, 100) * 100)), "century", "category")
+#let centuries(category) = (
+  tally.filter(t => t.category == category).sorted(key: t => -t.n).map(t => (t.century, t.n))
+)
 #assert(
-  (
-    busiest-century("Incorrupt Body"),
-    busiest-century("Miraculous Image"),
-    busiest-century("Marian Apparition"),
-    busiest-century("Stigmata"),
-  )
-    == (1500, 1600, 1900, 1900),
+  kinds.slice(1, 5).all(k => centuries(k.category).first().first() == k.from),
   message: "the busiest century of a kind changed",
 )
 #assert(
-  range(1, 21).filter(c => c not in (12, 13)).all(c => in-years("Eucharistic Miracle", c * 100, c * 100 + 99) < 26)
-    and in-years("Eucharistic Miracle", 1200, 1299) == 27
-    and in-years("Eucharistic Miracle", 1300, 1399) == 26,
+  centuries("Eucharistic Miracle").slice(0, 2) == ((1200, 27), (1300, 26)),
   message: "the 1200s and 1300s are no longer the two busiest centuries for Eucharistic miracles",
 )
-#let lourdes-years = in-category("Lourdes Healing").map(r => r.year)
+#let lourdes-years = kept.filter(r => r.category == "Lourdes Healing").map(r => r.year)
 #assert(
   (calc.min(..lourdes-years), calc.max(..lourdes-years)) == (1858, 2018),
   message: "the span of Lourdes recognitions changed",
 )
 
 #let comma = format-comma()
-#let notes = (
-  (category: "Eucharistic Miracle", year: 1150, label: [#eucharistic-peak of #eucharistic in the 1200s and 1300s]),
-  (category: "Incorrupt Body", year: 1000, label: [#incorrupt-peak of #incorrupt in the 1500s]),
-  (category: "Miraculous Image", year: 1200, label: [#image-peak of #image in the 1600s]),
-  (category: "Marian Apparition", year: 1500, label: [#comma(marian-peak) of #comma(marian) in the 1900s]),
-  (category: "Stigmata", year: 1820, label: [#stigmata-peak of #stigmata in the 1900s]),
-  (category: "Lourdes Healing", year: 1850, label: [#lourdes-peak of #lourdes in 1900 to 1919]),
-)
+#let row-label(k) = [#k.category \ #text(size: 6.5pt)[#comma(k.peak) of #comma(k.total) in #k.period]]
 
 // validate_palette.js (dataviz): #7b6bb0 passes every check on #fbfaf7 (light)
 // and #0d1626 (dark).
@@ -119,19 +89,14 @@
       alpha: 0.8,
       adjust: 0.6,
     ),
-    geom-text(
-      data: notes,
-      mapping: aes(x: "year", y: "category", label: "label"),
-      inherit-aes: false,
-      anchor: "east",
-      nudge-y: 0.25,
-      size: 7pt,
-      font: body-font,
-    ),
   ),
   scales: scales(
-    x: scale-continuous(breaks: (200, 600, 1000, 1400, 1800, 2000), limits: (100, 2030)),
-    y: scale-discrete(limits: order, expand: (auto, 40%)),
+    x: scale-continuous(breaks: (200, 600, 1000, 1400, 1800, 2000), limits: (first-year, 2030)),
+    y: scale-discrete(
+      limits: kinds.rev().map(k => k.category),
+      labels: kinds.rev().map(row-label),
+      expand: (auto, 40%),
+    ),
   ),
   labels: labels(
     title: "Every Kind of Miracle Has Its Own Century",
