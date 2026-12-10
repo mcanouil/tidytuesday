@@ -71,7 +71,7 @@
 #let title-font = "Bitter" // a sturdy slab serif for a public-service report
 #let body-font = "Karla"
 
-#let panel-theme = theme(
+#let panel-theme = theme-minimal(
   plot-title: element-text(font: title-font, size: 10pt, weight: "bold"),
   axis-text: element-text(font: body-font, size: 7.5pt),
   axis-title: element-text(font: body-font, size: 7.5pt),
