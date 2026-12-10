@@ -106,17 +106,20 @@
 // never share a stack. The step fits the widest stack of any region into 0.8 of
 // a row and is shared by every row, so a wider stack means more cities,
 // whichever region it is in.
-#let bin-of(c) = calc.floor(c.change)
+#let bin-width = 1
+#let bin-edge = 0
+#let bin-of(c) = calc.floor((c.change - bin-edge) / bin-width)
+#let bin-centre(c) = bin-edge + (bin-of(c) + 0.5) * bin-width
 
-#let stacks = {
+#let stack-sizes = {
   let found = (:)
   for c in drawn {
     let key = c.region + "|" + str(bin-of(c))
-    found.insert(key, found.at(key, default: ()) + (c,))
+    found.insert(key, found.at(key, default: 0) + 1)
   }
   found
 }
-#let step = 0.8 / calc.max(..stacks.values().map(s => s.len()))
+#let step = 0.8 / calc.max(..stack-sizes.values())
 
 #let points = drawn.map(c => (
   ..c,
@@ -153,7 +156,7 @@
   dx: dx,
   dy: dy,
   region: c.region,
-  change: bin-of(c) + 0.5,
+  change: bin-centre(c),
   label: text(font: body-font, size: 6pt, fill: ink.transparentize(15%))[
     #text(weight: "semibold")[#c.city.split(" (").first()]
     #share-label(c.at("y" + first-year)) to #share-label(c.at("y" + last-year))
@@ -169,8 +172,8 @@
       mapping: aes(fill: "outcome"),
       position: position-beeswarm(
         method: "center",
-        binwidth: 1,
-        boundary: 0,
+        binwidth: bin-width,
+        boundary: bin-edge,
         spacing: step,
       ),
       size: 1.3pt,
