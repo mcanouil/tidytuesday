@@ -1,0 +1,52 @@
+---
+engine: markdown
+title: "Texas Outweighs the 32 Smallest Gaps Combined"
+description: "A step curve of the cumulative share of the 395,200-animal shelter gap across the 50 states and the District of Columbia, next to a column for Texas and a stacked column for the 32 smallest non-zero gaps, showing that one state needs more lifesaving than the 32 smallest gaps together."
+date: "2026-12-08"
+order: 20261208
+image: images/featured-light.png
+image-alt: "A figure in two panels under the title Texas Outweighs the 32 Smallest Gaps Combined. The subtitle says that US shelters would need to save 395,200 more dogs and cats in 2025 for every shelter to reach a 90% save rate. The left panel, titled Five States Hold More Than Half the Gap, is a red-orange step curve of the cumulative share of the national gap, from 0% to 100%, against the 50 states and the District of Columbia ranked from the largest gap to the smallest, with ticks at 1, 5, 15, 25, 35, 45 and 51. A blue dashed line marks 50%. The first five steps carry filled red-orange points labelled, from the bottom, Texas, California, North Carolina, Alabama and Florida, and the curve passes the dashed line at Florida, the fifth state. After about 30 states the curve is almost flat. The right panel, titled Texas Against the 32 Smallest Gaps, has two columns on an axis of dogs and cats to save, from 0 to 80,000. The red-orange Texas column reaches 78,800. The blue column next to it, labelled 32 smallest gaps, stacks 32 thin segments and reaches 70,500. The caption says that four states have no gap, Delaware, New Hampshire, Rhode Island and Vermont, and that gaps reported as fewer than 50 count as 50."
+categories: [2026]
+---
+
+```{typst}
+//| include: false
+//| file: _plot.typ
+//| output-filename: featured.png
+//| format: png
+//| dpi: 300
+//| width: 18cm
+//| height: 9.45cm
+```
+
+```{typst}
+//| label: fig-2026-12-08
+//| echo: true
+//| code-fold: true
+//| code-summary: "See the code that generated this plot."
+//| file: _plot.typ
+//| output-filename: plot.svg
+//| width: 18cm
+//| height: 9.45cm
+//| fig-alt: "{{< meta image-alt >}}"
+//| fig-cap: "Texas Outweighs the 32 Smallest Gaps Combined"
+```
+
+Data: [TidyTuesday 2026-12-08](https://github.com/rfordatascience/tidytuesday/tree/main/data/2026/2026-12-08).
+
+This week's data comes from the 2025 state rankings of Best Friends Animal Society, compiled by Wagopedia.
+For each state and the District of Columbia, it gives the no-kill gap: the number of extra dogs and cats that shelters would need to save for every shelter to reach a 90% save rate.
+Across the country the gap adds up to 395,200 animals.
+
+The gap sits in a handful of states.
+Texas alone accounts for 78,800, just under a fifth of the total, and California adds 54,400.
+Five states, Texas, California, North Carolina, Alabama and Florida, hold more than half of it.
+At the other end, the 32 smallest non-zero gaps add up to 70,500, which is less than Texas on its own.
+
+The left panel ranks the states from the largest gap to the smallest and adds up their share as it goes, so each step is one state.
+The right panel puts Texas next to a stacked column of those 32 gaps, one thin segment each, and the District of Columbia is one of them.
+
+Some cautions.
+Four states, Idaho, Montana, North Dakota and Wyoming, report a gap of fewer than 50, and I counted each one as 50, so the total and the 32-state column are upper bounds by a small margin.
+Four more states, Delaware, New Hampshire, Rhode Island and Vermont, have no gap and are left out of the 32.
+The gap counts animals and isn't scaled by population, so it can't say which state does worst for its size.
