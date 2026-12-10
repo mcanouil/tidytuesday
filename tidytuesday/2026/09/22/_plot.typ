@@ -101,52 +101,29 @@
 // regions' medians, so the region that lost most sits at the foot and North
 // America and Europe at the top.
 //
-// Each swarm is stacked, not density-shaped, so its width counts cities. Cities
-// are binned by change, one percentage point to a bin, and the cities in a bin
-// stack outwards from the row's centre line, alternately above and below, at
-// the bin's centre. One step is shared by every row, so a wider stack means
-// more cities, whichever region it is in.
-#let bin-of(c) = calc.floor(c.change)
+// Each swarm is stacked, not density-shaped, so its width counts cities. Bins
+// are one percentage point wide with an edge at zero, so lost and gained cities
+// never share a stack. The step fits the widest stack of any region into 0.8 of
+// a row and is shared by every row, so a wider stack means more cities,
+// whichever region it is in.
+#let bin-width = 1
+#let bin-edge = 0
+#let bin-of(c) = calc.floor((c.change - bin-edge) / bin-width)
+#let bin-centre(c) = bin-edge + (bin-of(c) + 0.5) * bin-width
 
-#let stacks = {
+#let stack-sizes = {
   let found = (:)
   for c in drawn {
     let key = c.region + "|" + str(bin-of(c))
-    found.insert(key, found.at(key, default: ()) + (c,))
+    found.insert(key, found.at(key, default: 0) + 1)
   }
   found
 }
-#let step = 0.8 / calc.max(..stacks.values().map(s => s.len()))
+#let step = 0.8 / calc.max(..stack-sizes.values())
 
-#let points = {
-  stacks
-    .values()
-    .map(stack => {
-      stack
-        .sorted(key: c => c.change)
-        .enumerate()
-        .map(((k, c)) => {
-          let side = if calc.even(k) { 1 } else { -1 }
-          (
-            ..c,
-            bin-change: bin-of(c) + 0.5,
-            slot: side * calc.quo(k + 1, 2),
-            outcome: if c.change < 0 { "lost" } else { "gained" },
-          )
-        })
-    })
-    .flatten()
-}
-
-// Gribouille nudges a whole layer by one offset, so each stack slot is a layer
-// of its own, shifted along the row by its slot times the shared step.
-#let slots = points.map(p => p.slot).dedup().sorted()
-#let swarm = slots.map(slot => geom-point(
-  data: points.filter(p => p.slot == slot),
-  mapping: aes(x: "region", y: "bin-change", fill: "outcome"),
-  position: position-nudge(x: slot * step),
-  size: 1.3pt,
-  stroke: 0pt,
+#let points = drawn.map(c => (
+  ..c,
+  outcome: if c.change < 0 { "lost" } else { "gained" },
 ))
 
 // The y scale reaches further right than the data, to make room for the
@@ -179,7 +156,7 @@
   dx: dx,
   dy: dy,
   region: c.region,
-  change: bin-of(c) + 0.5,
+  change: bin-centre(c),
   label: text(font: body-font, size: 6pt, fill: ink.transparentize(15%))[
     #text(weight: "semibold")[#c.city.split(" (").first()]
     #share-label(c.at("y" + first-year)) to #share-label(c.at("y" + last-year))
@@ -191,7 +168,17 @@
   mapping: aes(x: "region", y: "change"),
   layers: (
     geom-hline(yintercept: 0, colour: ink, alpha: 0.4, stroke: 0.6pt),
-    ..swarm,
+    geom-point(
+      mapping: aes(fill: "outcome"),
+      position: position-beeswarm(
+        method: "center",
+        binwidth: bin-width,
+        boundary: bin-edge,
+        spacing: step,
+      ),
+      size: 1.3pt,
+      stroke: 0pt,
+    ),
     geom-crossbar(
       stat: stat-summary(fun: "median"),
       width: 0.8,
