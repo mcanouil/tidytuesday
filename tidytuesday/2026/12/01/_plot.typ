@@ -54,7 +54,7 @@
   tally.filter(t => t.category == category).sorted(key: t => -t.n).map(t => (t.century, t.n))
 )
 #assert(
-  kinds.slice(1, 5).all(k => centuries(k.category).first().first() == k.from),
+  kinds.filter(k => k.to - k.from == 99).all(k => centuries(k.category).first().first() == k.from),
   message: "the busiest century of a kind changed",
 )
 #assert(
@@ -99,7 +99,7 @@
     ),
   ),
   labels: labels(
-    title: "Every Kind of Miracle Has Its Own Century",
+    title: "Each Era Had Its Own Kind of Miracle",
     subtitle: [When #comma(kept.len()) documented Catholic miracles took place, with each kind scaled to its own peak],
     caption: [
       #comma(events.len() - kept.len()) events dated before AD 100 are left out: many of these dates are scrape errors. Incorrupt bodies are dated by death and Lourdes cures by recognition. \
