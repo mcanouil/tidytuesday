@@ -3,7 +3,7 @@
 
 // One row per documented event. `category` is one of six kinds of miracle and
 // `year` the year of the event (the death year for incorrupt bodies, the year
-// of recognition for Lourdes cures).
+// of recognition for Lourdes cures, except the four cures of 1858).
 // Source: data/catholic_miracles.csv (TidyTuesday 2026-12-01).
 #let raw = csv("data/catholic_miracles.csv", row-type: dictionary)
 #let events = {
@@ -64,7 +64,12 @@
 #let lourdes-years = kept.filter(r => r.category == "Lourdes Healing").map(r => r.year)
 #assert(
   (calc.min(..lourdes-years), calc.max(..lourdes-years)) == (1858, 2018),
-  message: "the span of Lourdes recognitions changed",
+  message: "the span of Lourdes years changed",
+)
+#let lourdes-by-cure = raw.filter(r => r.category == "Lourdes Healing" and not r.details.contains("recognized " + r.year))
+#assert(
+  lourdes-by-cure.len() == 4 and lourdes-by-cure.all(r => r.year == "1858" and r.details.contains("recognized 1862")),
+  message: "the Lourdes cures dated by the cure instead of the recognition changed",
 )
 
 #let comma = format-comma()
@@ -102,7 +107,7 @@
     title: "Each Era Had Its Own Miracles",
     subtitle: [When #comma(kept.len()) documented Catholic miracles took place, with each kind scaled to its own peak],
     caption: [
-      #comma(events.len() - kept.len()) events dated before AD 100 are left out: many of these dates are scrape errors. Incorrupt bodies are dated by death and Lourdes cures by recognition. \
+      #comma(events.len() - kept.len()) events dated before AD 100 are left out: many of these dates are scrape errors. Incorrupt bodies are dated by death and Lourdes cures by recognition, except four cures of 1858. \
       Source: MiracleHunter, Carlo Acutis exhibition and Lourdes Sanctuary (TidyTuesday 2026-12-01). Author: #link("https://mickael.canouil.fr")[Mickaël CANOUIL].
     ],
     x: none,
