@@ -10,7 +10,6 @@
 #let states = raw.map(r => (state: r.state, gap: int(r.gap))).sorted(key: r => -r.gap)
 #let total = states.map(r => r.gap).sum()
 #assert((states.len(), total) == (51, 395200), message: "the national gap changed")
-#assert(states.any(r => r.state == "District of Columbia"), message: "the District of Columbia is gone")
 
 #let no-gap = states.filter(r => r.gap == 0).map(r => r.state).sorted()
 #assert(
@@ -23,22 +22,15 @@
   message: "the states reported as fewer than 50 changed",
 )
 
-#let curve = {
-  let acc = 0
-  let out = ((rank: 0, share: 0.0, state: ""),)
-  for (i, r) in states.enumerate() {
-    acc += r.gap
-    out.push((rank: i + 1, share: acc / total, state: r.state))
-  }
-  out
-}
-#let top = curve.slice(1, 6)
+#let ranked = states.enumerate().map(((i, r)) => (..r, rank: i + 1))
+#let share-to(rank) = ranked.slice(0, rank).map(r => r.gap).sum() / total
+#let top = ranked.slice(0, 5).map(r => (..r, share: share-to(r.rank)))
 #assert(
   top.map(r => r.state) == ("Texas", "California", "North Carolina", "Alabama", "Florida"),
   message: "the five largest gaps changed",
 )
 #assert(
-  curve.at(4).share < 0.5 and calc.abs(curve.at(5).share - 211400 / 395200) < 1e-9,
+  share-to(4) < 0.5 and share-to(5) > 0.5 and ranked.slice(0, 5).map(r => r.gap).sum() == 211400,
   message: "it no longer takes five states to pass half the gap",
 )
 
@@ -55,7 +47,7 @@
   picked
 }
 #let tail-sum = tail.map(r => r.gap).sum()
-#assert(texas.gap / total > 0.199 and texas.gap / total < 0.2, message: "Texas is no longer just under a fifth of the gap")
+#assert(texas.gap * 5 < total and texas.gap * 5 > total * 0.995, message: "Texas is no longer just under a fifth of the gap")
 #assert(states.at(1) == (state: "California", gap: 54400), message: "California's gap changed")
 #assert(
   (texas.state, texas.gap, tail.len(), tail-sum) == ("Texas", 78800, 32, 70500),
@@ -64,10 +56,7 @@
 #assert(tail.any(r => r.state == "District of Columbia"), message: "the District of Columbia is no longer among the smallest gaps")
 
 #let comma = format-comma()
-#let tail-label = [#tail.len() smallest gaps]
-#let versus = (
-  ((who: "Texas", gap: texas.gap),) + tail.map(r => (who: "tail", gap: r.gap))
-)
+#let versus = ((who: "Texas", gap: texas.gap),) + tail.map(r => (who: "tail", gap: r.gap))
 #let totals = (
   (who: "Texas", gap: texas.gap, label: comma(texas.gap)),
   (who: "tail", gap: tail-sum, label: comma(tail-sum)),
@@ -95,15 +84,15 @@
 #compose(
   defer(
     plot,
-    data: curve,
-    mapping: aes(x: "rank", y: "share"),
+    data: ranked,
+    mapping: aes(x: "rank"),
     layers: (
       geom-hline(yintercept: 0.5, linetype: "dashed", colour: quiet),
-      geom-step(colour: accent, stroke: 1pt),
-      geom-point(data: top, shape: "circle", size: 2.2pt, fill: accent, colour: accent),
+      geom-step(mapping: aes(weight: "gap"), stat: stat-ecdf(), colour: accent, stroke: 1pt),
+      geom-point(data: top, mapping: aes(y: "share"), shape: "circle", size: 2.2pt, fill: accent, colour: accent),
       geom-text(
         data: top,
-        mapping: aes(label: "state"),
+        mapping: aes(y: "share", label: "state"),
         anchor: "west",
         nudge-x: 1.2,
         nudge-y: -0.02,
@@ -139,7 +128,7 @@
       ),
     ),
     scales: scales(
-      x: scale-discrete(limits: ("Texas", "tail"), labels: ("Texas", tail-label)),
+      x: scale-discrete(limits: ("Texas", "tail"), labels: ("Texas", [#tail.len() smallest gaps])),
       y: scale-continuous(labels: comma, expand: (0%, 10%)),
       fill: scale-manual(values: (accent, quiet), limits: ("Texas", "tail")),
     ),
