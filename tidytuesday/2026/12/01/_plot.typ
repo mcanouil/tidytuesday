@@ -99,7 +99,7 @@
     ),
   ),
   labels: labels(
-    title: "Each Era Had Its Own Kind of Miracle",
+    title: "Each Era Had Its Own Miracles",
     subtitle: [When #comma(kept.len()) documented Catholic miracles took place, with each kind scaled to its own peak],
     caption: [
       #comma(events.len() - kept.len()) events dated before AD 100 are left out: many of these dates are scrape errors. Incorrupt bodies are dated by death and Lourdes cures by recognition. \

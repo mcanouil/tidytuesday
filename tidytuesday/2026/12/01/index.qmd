@@ -1,11 +1,11 @@
 ---
 engine: markdown
-title: "Each Era Had Its Own Kind of Miracle"
+title: "Each Era Had Its Own Miracles"
 description: "A ridgeline of 1,481 documented Catholic miracles by year, one ridge for each of the six kinds, each scaled to its own peak, showing Eucharistic miracles in the Middle Ages, incorrupt bodies and miraculous images in the 1500s and 1600s, and apparitions, stigmata and Lourdes cures in the 1900s."
 date: "2026-12-01"
 order: 20261201
 image: images/featured-light.png
-image-alt: "A ridgeline chart under the title Each Era Had Its Own Kind of Miracle. The subtitle says it shows when 1,481 documented Catholic miracles took place, with each kind scaled to its own peak. The horizontal axis gives the year, from AD 100 to 2030, with ticks at 200, 600, 1000, 1400, 1800 and 2000. There are six rows, each a purple density ridge that reaches the same height at its own peak. Each row name on the left has a smaller second line with the count in its busiest stretch. From the top: Eucharistic Miracle, a long low ridge that rises in the 1200s and 1300s, noted 53 of 145 in the 1200s and 1300s; Incorrupt Body, from about 900 with its highest point around 1600, noted 18 of 91 in the 1500s; Miraculous Image, with a broad hump around 1600 to 1700, noted 37 of 126 in the 1600s; Marian Apparition, almost flat until a tall peak in the late 1900s, noted 533 of 1,034 in the 1900s; Stigmata, with small bumps from the 1200s and a peak in the 1900s, noted 20 of 29 in the 1900s; and Lourdes Healing, narrow spikes between 1858 and 2018, the tallest in the early 1900s, noted 28 of 56 in 1900 to 1919. The caption says that 509 events dated before AD 100 are left out because many of these dates are scrape errors, and that incorrupt bodies are dated by death and Lourdes cures by recognition."
+image-alt: "A ridgeline chart under the title Each Era Had Its Own Miracles. The subtitle says it shows when 1,481 documented Catholic miracles took place, with each kind scaled to its own peak. The horizontal axis gives the year, from AD 100 to 2030, with ticks at 200, 600, 1000, 1400, 1800 and 2000. There are six rows, each a purple density ridge that reaches the same height at its own peak. Each row name on the left has a smaller second line with the count in its busiest stretch. From the top: Eucharistic Miracle, a long low ridge that rises in the 1200s and 1300s, noted 53 of 145 in the 1200s and 1300s; Incorrupt Body, from about 900 with its highest point around 1600, noted 18 of 91 in the 1500s; Miraculous Image, with a broad hump around 1600 to 1700, noted 37 of 126 in the 1600s; Marian Apparition, almost flat until a tall peak in the late 1900s, noted 533 of 1,034 in the 1900s; Stigmata, with small bumps from the 1200s and a peak in the 1900s, noted 20 of 29 in the 1900s; and Lourdes Healing, narrow spikes between 1858 and 2018, the tallest in the early 1900s, noted 28 of 56 in 1900 to 1919. The caption says that 509 events dated before AD 100 are left out because many of these dates are scrape errors, and that incorrupt bodies are dated by death and Lourdes cures by recognition."
 categories: [2026]
 ---
 
@@ -29,7 +29,7 @@ categories: [2026]
 //| width: 18cm
 //| height: 9.45cm
 //| fig-alt: "{{< meta image-alt >}}"
-//| fig-cap: "Each Era Had Its Own Kind of Miracle"
+//| fig-cap: "Each Era Had Its Own Miracles"
 ```
 
 Data: [TidyTuesday 2026-12-01](https://github.com/rfordatascience/tidytuesday/tree/main/data/2026/2026-12-01).
