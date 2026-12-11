@@ -13,7 +13,8 @@
 }
 #assert(events.len() == 1986, message: "the number of dated events changed")
 
-// The CSV comes from the cleaning fix of rfordatascience/tidytuesday#1124. The
+// The CSV comes from the cleaning fix proposed in rfordatascience/tidytuesday#1124,
+// which was closed because published datasets are not corrected. The
 // first cleaning read the day of the month as the year in 509 rows.
 #let lourdes-apparition = raw.find(r => r.category == "Marian Apparition" and r.city == "Lourdes")
 #assert(
@@ -104,7 +105,7 @@
     title: "Each Era Had Its Own Miracles",
     subtitle: [When #comma(events.len()) documented Catholic miracles took place, with each kind scaled to its own peak],
     caption: [
-      Dates from the corrected cleaning script (rfordatascience/tidytuesday\#1124). Incorrupt bodies are dated by death and Lourdes cures by recognition, except four cures of 1858. \
+      Dates from a corrected cleaning script (rfordatascience/tidytuesday\#1124). Incorrupt bodies are dated by death and Lourdes cures by recognition, except four cures of 1858. \
       Source: MiracleHunter, Carlo Acutis exhibition and Lourdes Sanctuary (TidyTuesday 2026-12-01). Author: #link("https://mickael.canouil.fr")[Mickaël CANOUIL].
     ],
     x: none,
