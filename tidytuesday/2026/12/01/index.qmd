@@ -1,0 +1,57 @@
+---
+engine: markdown
+title: "Each Era Had Its Own Miracles"
+description: "A ridgeline of 1,986 documented Catholic miracles by year, one ridge for each of the six kinds, each scaled to its own peak, showing Eucharistic miracles in the Middle Ages, incorrupt bodies and miraculous images in the 1500s and 1600s, and apparitions, stigmata and Lourdes cures in the 1900s."
+date: "2026-12-01"
+order: 20261201
+image: images/featured-light.png
+image-alt: "A ridgeline chart under the title Each Era Had Its Own Miracles. The subtitle says it shows when 1,986 documented Catholic miracles took place, with each kind scaled to its own peak. The horizontal axis gives the year, from 0 to 2030, with ticks every 500 years. There are six rows, each a purple density ridge that reaches the same height at its own peak. Each row name on the left has a smaller second line with the count in its busiest stretch. From the top: Eucharistic Miracle, a long low ridge from about 200 that rises in the 1200s and 1300s, noted 54 of 146 in the 1200s and 1300s; Incorrupt Body, from about 900 with its highest point around 1600, noted 18 of 91 in the 1500s; Miraculous Image, almost flat from AD 40 until a broad hump around 1600 to 1700, noted 53 of 167 in the 1600s; Marian Apparition, almost flat from AD 40, with a small rise around 1600 and a tall peak in the late 1900s, noted 753 of 1,476 in the 1900s; Stigmata, with small bumps from about 1000 and a peak in the 1900s, noted 34 of 50 in the 1900s; and Lourdes Healing, narrow spikes between 1858 and 2018, the tallest in the early 1900s, noted 28 of 56 in 1900 to 1919. The caption says the dates come from the corrected cleaning script of rfordatascience/tidytuesday pull request 1124, and that incorrupt bodies are dated by death and Lourdes cures by recognition, except four cures of 1858."
+categories: [2026]
+---
+
+```{typst}
+//| include: false
+//| file: _plot.typ
+//| output-filename: featured.png
+//| format: png
+//| dpi: 300
+//| width: 18cm
+//| height: 9.45cm
+```
+
+```{typst}
+//| label: fig-2026-12-01
+//| echo: true
+//| code-fold: true
+//| code-summary: "See the code that generated this plot."
+//| file: _plot.typ
+//| output-filename: plot.svg
+//| width: 18cm
+//| height: 9.45cm
+//| fig-alt: "{{< meta image-alt >}}"
+//| fig-cap: "Each Era Had Its Own Miracles"
+```
+
+Data: [TidyTuesday 2026-12-01](https://github.com/rfordatascience/tidytuesday/tree/main/data/2026/2026-12-01), with the corrected cleaning script of [rfordatascience/tidytuesday#1124](https://github.com/rfordatascience/tidytuesday/pull/1124).
+
+This week's data lists 1,986 documented Catholic miracles of six kinds.
+They were scraped from MiracleHunter, the Carlo Acutis Eucharistic miracles exhibition and the Lourdes Sanctuary.
+Each one has a year, a place and, for most kinds, the Church's ruling.
+
+Most posts this week looked at the rulings, so I looked at the dates.
+Each era has its own kinds of miracle.
+Eucharistic miracles cluster in the Middle Ages, with 54 of 146 in the 1200s and 1300s.
+People whose bodies were later found intact died most often in the 1500s, 18 of 91.
+Miraculous images peak in the 1600s, with 53 of 167.
+Marian apparitions and stigmata are modern: 753 of 1,476 apparitions and 34 of 50 stigmata fall in the 1900s.
+Lourdes recognised 28 of its 56 cures between 1900 and 1919.
+
+Each ridge shows how the events of one kind spread across the years.
+The ridge height maps to `after-stat("_scaled")`, the density scaled within each kind, so a kind with 50 events reads as clearly as one with 1,476.
+The labels give the count in the busiest stretch against the total for that kind.
+
+Some cautions.
+The first cleaning script read the day of the month as the year for 509 events, so the Lourdes apparition of 11 February 1858 had the year 11.
+I fixed the script upstream and use its corrected CSV here, in which only four events, all early traditions, fall before AD 100.
+Incorrupt bodies are dated by death and Lourdes cures by the year the Church recognised them, except four cures of 1858 that carry the year of the cure and were recognised in 1862.
+The counts reflect what the three websites chose to record.
