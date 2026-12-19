@@ -88,10 +88,7 @@
     mapping: aes(x: "rank"),
     layers: (
       geom-hline(yintercept: 0.5, linetype: "dashed", colour: quiet),
-      // Gribouille `stat-ecdf` has no `pad` (ggplot2 `stat_ecdf(pad = TRUE)`),
-      // so a zero-weight row at rank 0 starts the curve at the origin.
       geom-step(
-        data: ((state: none, gap: 0, rank: 0),) + ranked,
         mapping: aes(weight: "gap"),
         stat: stat-ecdf(),
         colour: accent,
