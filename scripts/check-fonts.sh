@@ -19,6 +19,34 @@ set -euo pipefail
 
 cd "$(dirname "$0")/.."
 
+# Prints the font families in assets/fonts and in the Typst binary, or returns 1.
+#
+# Engine status: workaround (q2).
+# Reason: q2 does not implement `quarto typst`, so the script also tries `QUARTO_TYPST` and `typst`.
+# Upstream: not filed
+# Remove when: q2 implements `quarto typst`.
+list_fonts() {
+	local typst_command output
+
+	if [[ -n "${QUARTO_TYPST:-}" ]] && "${QUARTO_TYPST}" --version >/dev/null 2>&1; then
+		typst_command=("${QUARTO_TYPST}")
+	elif quarto typst --version >/dev/null 2>&1; then
+		typst_command=(quarto typst)
+	elif typst --version >/dev/null 2>&1; then
+		typst_command=(typst)
+	else
+		echo "Typst not found. Set QUARTO_TYPST to a Typst binary, use a Quarto that has \`quarto typst\`, or put \`typst\` on the PATH." >&2
+		return 1
+	fi
+
+	# `quarto typst fonts` writes the family list to stderr, thus the redirection.
+	if ! output="$("${typst_command[@]}" fonts --font-path assets/fonts --ignore-system-fonts 2>&1)"; then
+		printf 'Could not list the fonts with "%s fonts":\n%s\n' "${typst_command[*]}" "${output}" >&2
+		return 1
+	fi
+	printf '%s\n' "${output}"
+}
+
 sources=(assets/typst/_preamble.typ tidytuesday/20*/*/*/_plot.typ)
 
 # Matches both `#let body-font = "PT Serif"` and `font: "DejaVu Sans Mono"`.
@@ -28,12 +56,11 @@ declared="$(
 		sort -u
 )"
 
-# `quarto typst fonts` writes the family list to stderr, hence the redirection.
-available="$(quarto typst fonts --font-path assets/fonts --ignore-system-fonts 2>&1)"
+available="$(list_fonts)"
 
 missing=()
 while IFS= read -r family; do
-	if [[ -n "${family}" ]] && ! printf '%s\n' "${available}" | grep -qixF "${family}"; then
+	if [[ -n "${family}" ]] && ! grep -qixF "${family}" <<<"${available}"; then
 		missing+=("${family}")
 	fi
 done <<<"${declared}"
