@@ -261,7 +261,7 @@
     ),
     coord: coord-cartesian(x-limits: fee-limits),
     labels: labels(
-      x: "List price of one open access article",
+      x: "Fee to make one article open access (US dollars)",
       y: "My journals",
     ),
     guides: guides(default: none),
@@ -272,13 +272,14 @@
   gutter: 0.1cm,
   align-panels: true,
   labels: labels(
-    title: "$3,000 Is the Going Rate, Except Where I Publish",
+    title: "$3,000 Is the Going Rate for Open Access, Except Where I Publish",
     subtitle: [
-      #named("Springer-Nature", label: "Springer Nature") and #named("Sage") ask \$3,000 for #rate-share("Sage")% of their hybrid journals, #named("Wiley") for #rate-share("Wiley")% and #named("Elsevier") for #rate-share("Elsevier")%.\
-      None of the #own.len() #text(fill: accent, weight: "bold")[journals I have published in] and that the data covers does (filled: hybrid, open: fully open access).
+      Hybrid journals sell subscriptions, and authors can pay a fee to make one article free to read. \
+      In 2018, #named("Springer-Nature", label: "Springer Nature") and #named("Sage") asked \$3,000 in #rate-share("Sage")% of theirs, #named("Wiley") in #rate-share("Wiley")% and #named("Elsevier") in #rate-share("Elsevier")%. \
+      The data covers #own.len() #text(fill: accent, weight: "bold")[journals I have published in], and none of them lists \$3,000 (filled dots: hybrid, open dots: fully open access).
     ],
     caption: [
-      List prices of 2018, lower estimate, which can differ from what authors paid. A hybrid journal sells subscriptions and charges a fee to open one article. Bars are \$50 wide.\
+      List prices of 2018, lower estimate, which can differ from what authors paid. Bars are \$50 wide.\
       Source: Butler et al. (2023), TidyTuesday 2026-12-29. Author: #link("https://mickael.canouil.fr")[Mickaël CANOUIL].
     ],
   ),

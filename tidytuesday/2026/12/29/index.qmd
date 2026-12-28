@@ -1,11 +1,11 @@
 ---
 engine: markdown
-title: "$3,000 Is the Going Rate, Except Where I Publish"
+title: "$3,000 Is the Going Rate for Open Access, Except Where I Publish"
 description: "A stacked histogram of the 2018 list prices of open access in 4,802 hybrid journals, above a strip of the 13 journals I have published in, showing that 44% of the hybrid journals list exactly $3,000 and none of mine does."
 date: "2026-12-29"
 order: 20261229
 image: images/featured-light.png
-image-alt: "A figure in two panels that share a horizontal axis, the list price of one open access article in 2018, from $0 to $5,000 and a little beyond. The title says $3,000 Is the Going Rate, Except Where I Publish. The top panel is a histogram of 4,802 hybrid journals in bars $50 wide, stacked by publisher, on a vertical axis from 0 to 2,000 journals. One bar at $3,000 towers over the rest, and a note says that 2,121 of 4,802 hybrid journals list exactly $3,000. From the top, it stacks Springer Nature in blue, Sage in green, Wiley in violet and Elsevier in grey. The bar next to it, at $2,950, is about a third as tall and almost all magenta, labelled Taylor & Francis lists $2,950. The next tallest bar, at $2,500, holds Wiley and Elsevier, and the other bars are low. The bottom panel shows 13 journals as orange dots with their names, filled for hybrid journals and open for fully open access ones, and a dashed line marks $3,000. No dot sits on the line. To its left, from the lowest price: Scientific Reports (open), Diabetes & Metabolism (filled), Clinical Epigenetics (open), Molecular Metabolism (open), BMC Medicine (open) and Annals of Human Genetics (filled). To its right: Diabetes Research and Clinical Practice, International Journal of Obesity and Molecular Psychiatry (all filled), Nature Communications (open), and three journals at $5,000, American Journal of Human Genetics and The Lancet Diabetes & Endocrinology (filled) and Cell Reports (open)."
+image-alt: "A figure in two panels that share a horizontal axis, the fee to make one article open access in 2018, from $0 to $5,000 and a little beyond. The title says $3,000 Is the Going Rate for Open Access, Except Where I Publish. The top panel is a histogram of 4,802 hybrid journals in bars $50 wide, stacked by publisher, on a vertical axis from 0 to 2,000 journals. One bar at $3,000 towers over the rest, and a note says that 2,121 of 4,802 hybrid journals list exactly $3,000. From the top, it stacks Springer Nature in blue, Sage in green, Wiley in violet and Elsevier in grey. The bar next to it, at $2,950, is about a third as tall and almost all magenta, labelled Taylor & Francis lists $2,950. The next tallest bar, at $2,500, holds Wiley and Elsevier, and the other bars are low. The bottom panel shows 13 journals as orange dots with their names, filled for hybrid journals and open for fully open access ones, and a dashed line marks $3,000. No dot sits on the line. To its left, from the lowest price: Scientific Reports (open), Diabetes & Metabolism (filled), Clinical Epigenetics (open), Molecular Metabolism (open), BMC Medicine (open) and Annals of Human Genetics (filled). To its right: Diabetes Research and Clinical Practice, International Journal of Obesity and Molecular Psychiatry (all filled), Nature Communications (open), and three journals at $5,000, American Journal of Human Genetics and The Lancet Diabetes & Endocrinology (filled) and Cell Reports (open)."
 categories: [2026]
 ---
 
@@ -29,7 +29,7 @@ categories: [2026]
 //| width: 18cm
 //| height: 9.45cm
 //| fig-alt: "{{< meta image-alt >}}"
-//| fig-cap: "$3,000 Is the Going Rate, Except Where I Publish"
+//| fig-cap: "$3,000 Is the Going Rate for Open Access, Except Where I Publish"
 ```
 
 Data: [TidyTuesday 2026-12-29](https://github.com/rfordatascience/tidytuesday/tree/main/data/2026/2026-12-29).
