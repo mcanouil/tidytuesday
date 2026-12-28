@@ -1,0 +1,53 @@
+---
+engine: markdown
+title: "Hampshire Overtook Norfolk for Treasure Finds in 2025"
+description: "A line chart of the treasure finds reported each year from 1998 to 2025 in 12 areas, showing that Hampshire passed Norfolk, which had the most finds in 23 of the 25 years with data."
+date: "2026-12-22"
+order: 20261222
+image: images/featured-light.png
+image-alt: "A line chart of the treasure finds reported in the year, from 0 to 180, for 12 areas between 1998 and 2025, with a gap marked No data for 2009 to 2011. The title says Hampshire Overtook Norfolk for Treasure Finds in 2025. A thick blue line for Norfolk starts at 40 finds in 1998, stays above every other line in 23 of the 25 years with data, peaks at 138 in 2024 and ends at 118 in 2025. A thick gold line for Hampshire starts at 5 finds in 1998, among the other areas, and climbs unevenly. A gold dot in 2019 carries the note Hampshire first, 104 to 88. The gold line then drops back below the blue one, reaches 110 in 2024 and jumps to 173 in 2025, where a second gold dot marks the highest point of the figure. Ten thin grey lines for the other areas never go above 116."
+categories: [2026]
+---
+
+```{typst}
+//| include: false
+//| file: _plot.typ
+//| output-filename: featured.png
+//| format: png
+//| dpi: 300
+//| width: 18cm
+//| height: 9.45cm
+```
+
+```{typst}
+//| label: fig-2026-12-22
+//| echo: true
+//| code-fold: true
+//| code-summary: "See the code that generated this plot."
+//| file: _plot.typ
+//| output-filename: plot.svg
+//| width: 18cm
+//| height: 9.45cm
+//| fig-alt: "{{< meta image-alt >}}"
+//| fig-cap: "Hampshire Overtook Norfolk for Treasure Finds in 2025"
+```
+
+Data: [TidyTuesday 2026-12-22](https://github.com/rfordatascience/tidytuesday/tree/main/data/2026/2026-12-22).
+
+In England, Wales and Northern Ireland, anyone who finds treasure has to report it.
+That mostly means old objects of gold or silver, and hoards.
+The data counts these reports by area and by year.
+
+Norfolk has led almost from start to finish.
+It had the most finds in 23 of the 25 years with data, and it reached its own record of 138 in 2024.
+
+Hampshire began with 5 finds in 1998, when Norfolk had 40.
+It came first once in 2019, with 104 finds against 88, then fell back behind.
+In 2025 it went from 110 to 173 while Norfolk fell to 118, just ahead of Kent with 116.
+
+Some cautions.
+The 2025 numbers are provisional, so the gap may change.
+The legal definition of treasure widened in July 2023, which can add finds in the latest years.
+There is no data for 2009 to 2011.
+A count of reports also depends on how many people go out searching and how readily they report, so it doesn't tell us how much is in the ground.
+The grey lines are the other ten of the 12 areas with the most finds over all years: Dorset, Essex, Kent, Lincolnshire, Oxfordshire, Somerset, Suffolk, Wiltshire and Swindon, East Yorkshire and North Yorkshire.
