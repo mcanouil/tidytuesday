@@ -1,0 +1,53 @@
+---
+engine: markdown
+title: "Who Keeps Missing Out on Time's Person of the Year?"
+description: "A timeline of the 23 people who were runner-up for Time's Person of the Year in at least two years, showing that 15 of them were never chosen."
+date: "2026-12-15"
+order: 20261215
+image: images/featured-light.png
+image-alt: "A timeline with one row per person and the years from 1972 to 2025 on the horizontal axis. The title asks Who Keeps Missing Out on Time's Person of the Year? An open red square is a year as runner-up, a filled red square is a year in which the person was chosen, and a thin line joins the first and last square of each row. The first group, Never chosen, has 15 people with open squares only: Gerald Ford (1974, 1975), Margaret Thatcher (1979, 1982, 1983), Paul Volcker (1979, 1982), Diana, Princess of Wales (1981, 1997), Oliver North (1986, 1987), Boris Yeltsin (1990, 1991), Alan Greenspan (1997, 1998), Hillary Clinton (1998, 2016), J. K. Rowling (2000, 2007), Hu Jintao (2006, 2007), Nancy Pelosi (2009, 2019), Catherine, Princess of Wales (2011, 2024), Robert Mueller (2017, 2018), Xi Jinping (2017, 2022, 2023) and Jerome Powell (2023, 2024). The second group, Also chosen, has 8 people with both kinds of square: Henry Kissinger (chosen in 1972), John Paul II (1994), Ronald Reagan (1980 and 1983), Mikhail Gorbachev (1987 and 1989), Nelson Mandela (1993), Vladimir Putin (2007), Donald Trump (2016 and 2024) and Elon Musk (2021 and 2025). Donald Trump has the most open squares, in 2015 and in each year from 2017 to 2020."
+categories: [2026]
+---
+
+```{typst}
+//| include: false
+//| file: _plot.typ
+//| output-filename: featured.png
+//| format: png
+//| dpi: 300
+//| width: 18cm
+//| height: 9.45cm
+```
+
+```{typst}
+//| label: fig-2026-12-15
+//| echo: true
+//| code-fold: true
+//| code-summary: "See the code that generated this plot."
+//| file: _plot.typ
+//| output-filename: plot.svg
+//| width: 18cm
+//| height: 9.45cm
+//| fig-alt: "{{< meta image-alt >}}"
+//| fig-cap: "Who Keeps Missing Out on Time's Person of the Year?"
+```
+
+Data: [TidyTuesday 2026-12-15](https://github.com/rfordatascience/tidytuesday/tree/main/data/2026/2026-12-15).
+
+Time magazine has a Person of the Year, the person who most influenced the news of the year, for better or worse.
+In many years it also names the runners-up, and the data keeps those lists next to the person chosen.
+I looked for the people who come back in them.
+
+There are 23 people who were runner-up in at least two years, and 15 of them were never chosen.
+Margaret Thatcher and Xi Jinping came close three times each.
+Hillary Clinton waited the longest between two mentions, from 1998 to 2016.
+
+The other eight people were chosen too, before or after.
+Donald Trump was runner-up in five years, more than anyone else, and was chosen in 2016 and 2024.
+John Paul II was runner-up in 1978, 1979 and 1983, then chosen in 1994.
+
+Some cautions.
+There is no list of runners-up before 1974, nor in 17 of the years since, so some people may have come close more often than the figure shows.
+The names in each list run together without a separator, so I matched the people by hand.
+Nelson Mandela and Elon Musk each have a year in which Time chose a small group that included them, The Peacemakers in 1993 and The Architects of AI in 2025, and I counted both as chosen.
+I didn't do the same for people who may belong to a much larger group, such as a whole generation or a movement.
